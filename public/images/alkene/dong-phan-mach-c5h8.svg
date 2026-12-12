@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 175" width="950" height="219" role="img" aria-label="Ví dụ đồng phân mạch carbon của alkyne C5H8: pent-1-yne và 3-methylbut-1-yne">
+  <rect width="760" height="175" fill="#ffffff" rx="8"/>
+  <g font-family="Inter, system-ui, -apple-system, sans-serif" fill="#172B4D">
+    <!-- Left: pent-1-yne -->
+    <text x="48" y="60" font-size="20" font-weight="700" text-anchor="middle">CH</text>
+    <!-- Triple bond -->
+    <line x1="68" y1="47" x2="104" y2="47" stroke="#172B4D" stroke-width="2.1" stroke-linecap="round"/>
+    <line x1="68" y1="53" x2="104" y2="53" stroke="#172B4D" stroke-width="2.1" stroke-linecap="round"/>
+    <line x1="68" y1="59" x2="104" y2="59" stroke="#172B4D" stroke-width="2.1" stroke-linecap="round"/>
+    <text x="118" y="60" font-size="20" font-weight="700" text-anchor="middle">C</text>
+    <line x1="130" y1="53" x2="162" y2="53" stroke="#172B4D" stroke-width="2.2" stroke-linecap="round"/>
+    <text x="186" y="60" font-size="20" font-weight="700" text-anchor="middle">CH<tspan dy="5" font-size="14">2</tspan></text>
+    <line x1="210" y1="53" x2="242" y2="53" stroke="#172B4D" stroke-width="2.2" stroke-linecap="round"/>
+    <text x="266" y="60" font-size="20" font-weight="700" text-anchor="middle">CH<tspan dy="5" font-size="14">2</tspan></text>
+    <line x1="290" y1="53" x2="322" y2="53" stroke="#172B4D" stroke-width="2.2" stroke-linecap="round"/>
+    <text x="346" y="60" font-size="20" font-weight="700" text-anchor="middle">CH<tspan dy="5" font-size="14">3</tspan></text>
+    <text x="196" y="106" font-size="16" font-weight="700" fill="#215CFF" text-anchor="middle">pent-1-yne</text>
+
+    <!-- Divider -->
+    <line x1="398" y1="24" x2="398" y2="152" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+    <!-- Right: 3-methylbut-1-yne -->
+    <text x="450" y="60" font-size="20" font-weight="700" text-anchor="middle">CH</text>
+    <!-- Triple bond -->
+    <line x1="470" y1="47" x2="506" y2="47" stroke="#172B4D" stroke-width="2.1" stroke-linecap="round"/>
+    <line x1="470" y1="53" x2="506" y2="53" stroke="#172B4D" stroke-width="2.1" stroke-linecap="round"/>
+    <line x1="470" y1="59" x2="506" y2="59" stroke="#172B4D" stroke-width="2.1" stroke-linecap="round"/>
+    <text x="520" y="60" font-size="20" font-weight="700" text-anchor="middle">C</text>
+    <line x1="532" y1="53" x2="564" y2="53" stroke="#172B4D" stroke-width="2.2" stroke-linecap="round"/>
+    <text x="586" y="60" font-size="20" font-weight="700" text-anchor="middle">CH</text>
+    <line x1="606" y1="53" x2="640" y2="53" stroke="#172B4D" stroke-width="2.2" stroke-linecap="round"/>
+    <text x="666" y="60" font-size="20" font-weight="700" text-anchor="middle">CH<tspan dy="5" font-size="14">3</tspan></text>
+    <!-- Branch down from CH -->
+    <line x1="586" y1="68" x2="586" y2="104" stroke="#172B4D" stroke-width="2.2" stroke-linecap="round"/>
+    <text x="593" y="128" font-size="20" font-weight="700" text-anchor="middle">CH<tspan dy="5" font-size="14">3</tspan></text>
+    <text x="590" y="158" font-size="16" font-weight="700" fill="#215CFF" text-anchor="middle">3-methylbut-1-yne</text>
+  </g>
+</svg>

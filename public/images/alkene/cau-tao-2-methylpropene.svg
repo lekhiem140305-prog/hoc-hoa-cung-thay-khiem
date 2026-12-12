@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 140" width="640" height="280" role="img" aria-label="Công thức cấu tạo của 2-methylpropene">
+  <rect width="320" height="140" fill="#ffffff" rx="8"/>
+  <g font-family="Inter, system-ui, -apple-system, sans-serif" fill="#172B4D">
+    <!-- Top horizontal chain: CH2=C-CH3 -->
+    <text x="64" y="54" font-size="22" font-weight="700" text-anchor="middle">CH<tspan dy="5" font-size="15">2</tspan></text>
+    <!-- Double bond -->
+    <line x1="94" y1="43" x2="132" y2="43" stroke="#172B4D" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="94" y1="51" x2="132" y2="51" stroke="#172B4D" stroke-width="2.4" stroke-linecap="round"/>
+    <!-- Central C -->
+    <text x="148" y="54" font-size="22" font-weight="700" text-anchor="middle">C</text>
+    <!-- Single bond right -->
+    <line x1="164" y1="47" x2="202" y2="47" stroke="#172B4D" stroke-width="2.4" stroke-linecap="round"/>
+    <!-- Right CH3 -->
+    <text x="234" y="54" font-size="22" font-weight="700" text-anchor="middle">CH<tspan dy="5" font-size="15">3</tspan></text>
+    <!-- Vertical single bond down to CH3 -->
+    <line x1="148" y1="62" x2="148" y2="92" stroke="#172B4D" stroke-width="2.4" stroke-linecap="round"/>
+    <!-- Bottom CH3 -->
+    <text x="155" y="116" font-size="22" font-weight="700" text-anchor="middle">CH<tspan dy="5" font-size="15">3</tspan></text>
+  </g>
+</svg>

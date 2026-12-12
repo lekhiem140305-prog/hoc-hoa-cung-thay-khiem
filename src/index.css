@@ -1,0 +1,273 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@theme {
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --color-lab-primary: #2563EB;
+  --color-lab-primary-dark: #1D4ED8;
+  --color-lab-primary-soft: #EFF6FF;
+  --color-lab-teal: #0D9488;
+  --color-lab-teal-soft: #F0FDFA;
+  --color-lab-amber: #F59E0B;
+  --color-lab-amber-soft: #FFFBEB;
+  --color-lab-amber-text: #78350F;
+  --color-lab-bg: #F5F8FF;
+  --color-lab-card: #FFFFFF;
+  --color-lab-text: #1E293B;
+  --color-lab-muted: #64748B;
+  --color-lab-border: #E2E8F0;
+}
+
+@layer base {
+  html {
+    font-family: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #F5F8FF;
+    color: #1E293B;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #F5F8FF;
+    color: #1E293B;
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid #2563EB;
+    outline-offset: 2px;
+  }
+}
+
+/* Shared Digital Chemistry Lab Card & Surface Utilities */
+.lab-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 20px;
+  box-shadow: 0 2px 10px -2px rgba(30, 41, 59, 0.04), 0 1px 3px rgba(30, 41, 59, 0.03);
+}
+
+.lab-card-hover {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.lab-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -8px rgba(37, 99, 235, 0.12), 0 4px 10px -4px rgba(15, 23, 42, 0.05);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes lab-bubble-float {
+  0%, 100% {
+    transform: translateY(0px);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.lab-bubble {
+  animation: lab-bubble-float 3.2s ease-in-out infinite;
+}
+
+/* Companion Pet Continuous Animations */
+@keyframes companion-bounce {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1, 1);
+  }
+  45% {
+    transform: translate3d(0, -10px, 0) scale(0.98, 1.03);
+  }
+  65% {
+    transform: translate3d(0, 0, 0) scale(1.03, 0.96);
+  }
+}
+
+@keyframes companion-sway {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-3deg);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) rotate(3.5deg);
+  }
+}
+
+@keyframes companion-wave {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(-4px, -5px, 0) rotate(-6deg);
+  }
+  75% {
+    transform: translate3d(4px, -5px, 0) rotate(6deg);
+  }
+}
+
+@keyframes companion-spin {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translate3d(0, -7px, 0) rotate(8deg) scale(1.03);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0) rotate(0deg) scale(1);
+  }
+  75% {
+    transform: translate3d(0, -7px, 0) rotate(-8deg) scale(1.03);
+  }
+}
+
+@keyframes companion-hiphop {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1, 1);
+  }
+  20% {
+    transform: translate3d(-5px, -8px, 0) rotate(-5deg) scale(1.03, 0.97);
+  }
+  40% {
+    transform: translate3d(0, 2px, 0) rotate(0deg) scale(1.04, 0.94);
+  }
+  60% {
+    transform: translate3d(5px, -9px, 0) rotate(5deg) scale(0.98, 1.04);
+  }
+  80% {
+    transform: translate3d(0, 1px, 0) rotate(0deg) scale(1.02, 0.97);
+  }
+}
+
+@keyframes companion-droop {
+  0%, 100% {
+    transform: translate3d(0, 2px, 0) rotate(-1.5deg) scale(0.99, 0.98);
+  }
+  50% {
+    transform: translate3d(0, 6px, 0) rotate(1.5deg) scale(1.01, 0.95);
+  }
+}
+
+@keyframes companion-aura-pulse {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.07);
+    opacity: 0.95;
+  }
+}
+
+@keyframes companion-bubble-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes companion-talking {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg) scale(1.02, 0.97);
+  }
+  25% {
+    transform: translate3d(0, -10px, 0) rotate(2deg) scale(0.97, 1.05);
+  }
+  50% {
+    transform: translate3d(0, 1px, 0) rotate(0deg) scale(1.03, 0.96);
+  }
+  75% {
+    transform: translate3d(0, -8px, 0) rotate(-2deg) scale(0.98, 1.04);
+  }
+}
+
+@keyframes companion-bubble-speak {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translate3d(-1.5px, -1.5px, 0) rotate(-1deg) scale(1.02);
+  }
+  50% {
+    transform: translate3d(0, 0.5px, 0) rotate(0deg) scale(1);
+  }
+  75% {
+    transform: translate3d(1.5px, -1.5px, 0) rotate(1deg) scale(1.02);
+  }
+}
+
+.companion-anim-bounce {
+  animation: companion-bounce 2.2s cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+  transform-origin: center bottom;
+}
+
+.companion-anim-sway {
+  animation: companion-sway 2.6s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.companion-anim-wave {
+  animation: companion-wave 2.4s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.companion-anim-spin {
+  animation: companion-spin 3.1s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+.companion-anim-hiphop {
+  animation: companion-hiphop 1.9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  transform-origin: center bottom;
+}
+
+.companion-anim-droop {
+  animation: companion-droop 3.8s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.companion-anim-talking {
+  animation: companion-talking 0.52s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.companion-aura-pulse {
+  animation: companion-aura-pulse 3s ease-in-out infinite;
+}
+
+.companion-bubble-pop {
+  animation: companion-bubble-pop 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.companion-bubble-speaking {
+  animation: companion-bubble-speak 0.42s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .lab-card-hover:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Học Hóa cùng Thầy Khiêm",
+  "description": "Hệ thống học tập và luyện thi Hóa học 11 cùng Thầy Lê Thiện Khiêm",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
