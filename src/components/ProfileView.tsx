@@ -148,7 +148,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           role="tab"
           aria-selected={currentSubTab === 'info'}
           onClick={() => setCurrentSubTab('info')}
-          className={`min-h-[44px] px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 transition-all cursor-pointer ${
+          className={`min-h-[44px] px-3 sm:px-5 py-2 rounded-xl text-sm font-bold inline-flex items-center justify-center gap-2 transition-all cursor-pointer whitespace-nowrap ${
             currentSubTab === 'info'
               ? 'bg-[#2563EB] text-white shadow-sm'
               : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#1E293B]'
@@ -163,7 +163,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           role="tab"
           aria-selected={currentSubTab === 'companion'}
           onClick={() => setCurrentSubTab('companion')}
-          className={`min-h-[44px] px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 transition-all cursor-pointer ${
+          className={`min-h-[44px] px-3 sm:px-5 py-2 rounded-xl text-sm font-bold inline-flex items-center justify-center gap-2 transition-all cursor-pointer whitespace-nowrap ${
             currentSubTab === 'companion'
               ? 'bg-[#2563EB] text-white shadow-sm'
               : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#1E293B]'
@@ -185,8 +185,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         /* TAB 1: Account Info, Stats, Password & Learning Goals */
         <div className="space-y-6 max-w-5xl">
           {/* Profile Card Header */}
-          <div className="p-6 md:p-8 lab-card flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="flex flex-col sm:flex-row sm:items-center gap-5">
+          <div className="p-4 sm:p-6 md:p-8 lab-card flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
           <button
             type="button"
             onClick={() => onOpenAvatarModal?.()}
@@ -223,16 +223,16 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 </span>
               )}
             </div>
-            <p className="text-xs text-[#64748B] mt-1.5">
+            <p className="text-xs sm:text-sm text-[#64748B] mt-1.5">
               Tên đăng nhập: <code className="font-mono font-bold text-[#1E293B] bg-[#F1F5F9] px-1.5 py-0.5 rounded">@{currentUser.username}</code> • Trường: {currentUser.schoolName || 'THPT'}
             </p>
-            <div className="mt-3 flex flex-wrap items-center gap-2">
+            <div className="mt-3 flex flex-wrap items-center gap-2.5">
               <button
                 type="button"
                 onClick={() => onOpenAvatarModal?.()}
-                className="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#EFF6FF] hover:bg-[#DBEAFE] border border-[#BFDBFE] text-[#1D4ED8] font-bold text-xs inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="min-h-[44px] px-4 py-2 rounded-xl bg-[#EFF6FF] hover:bg-[#DBEAFE] border border-[#BFDBFE] text-[#1D4ED8] font-bold text-sm md:text-xs inline-flex items-center gap-2 transition-colors cursor-pointer"
               >
-                <Sparkles className="w-3.5 h-3.5" />
+                <Sparkles className="w-4 h-4 md:w-3.5 md:h-3.5" />
                 <span>{isTeacher ? 'Cập nhật ảnh chân dung' : 'Tùy chỉnh Avatar & Khung'}</span>
               </button>
             </div>
@@ -241,7 +241,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
 
         <button
           onClick={onLogout}
-          className="min-h-[44px] px-4 py-2.5 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 font-bold text-xs flex items-center justify-center gap-2 transition-colors shrink-0 cursor-pointer"
+          className="min-h-[44px] px-4 py-2.5 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 font-bold text-sm md:text-xs flex items-center justify-center gap-2 transition-colors shrink-0 cursor-pointer"
         >
           <LogOut className="w-4 h-4" />
           <span>ĐĂNG XUẤT</span>
@@ -267,7 +267,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   key={opt.value}
                   type="button"
                   onClick={() => void handleChangeTeacherStatus(opt.value)}
-                  className={`min-h-[44px] px-4 py-2.5 rounded-xl border text-xs font-bold flex items-center justify-between gap-2 transition-all cursor-pointer ${
+                  className={`min-h-[44px] px-4 py-2.5 rounded-xl border text-sm md:text-xs font-bold flex items-center justify-between gap-2 transition-all cursor-pointer ${
                     active
                       ? 'bg-[#EFF6FF] border-[#2563EB] text-[#1D4ED8] ring-2 ring-[#2563EB]/15'
                       : 'bg-white border-[#E2E8F0] text-[#475569] hover:border-[#CBD5E1]'
@@ -284,7 +284,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           </div>
         </div>
       ) : (
-        <div className="p-6 lab-card space-y-4">
+        <div className="p-4 sm:p-6 lab-card space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3">
             <div>
               <h3 className="font-bold text-base text-[#1E293B]">Bộ sưu tập Khung Avatar Hóa học</h3>
@@ -296,14 +296,14 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               <button
                 type="button"
                 onClick={() => void handleEquipFrame(0)}
-                className="min-h-[36px] px-3 rounded-xl border border-[#E2E8F0] text-xs font-bold text-[#64748B] hover:text-[#1E293B] hover:bg-slate-50 cursor-pointer"
+                className="min-h-[44px] md:min-h-[36px] px-3.5 rounded-xl border border-[#E2E8F0] text-sm md:text-xs font-bold text-[#64748B] hover:text-[#1E293B] hover:bg-slate-50 cursor-pointer"
               >
                 Tạm tháo khung
               </button>
             )}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
             {evaluations.map((ev) => {
               const isEquipped = normalizedAvatar.frameLevel === ev.level;
               return (
@@ -333,14 +333,14 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                       )}
                     </div>
                     <div className="min-w-0">
-                      <div className="text-xs font-extrabold text-[#1E293B]">{ev.tier.name}</div>
-                      <div className={`text-[11px] font-bold mt-0.5 ${ev.tier.textClass}`}>
+                      <div className="text-sm md:text-xs font-extrabold text-[#1E293B]">{ev.tier.name}</div>
+                      <div className={`text-xs md:text-[11px] font-bold mt-0.5 ${ev.tier.textClass}`}>
                         {ev.tier.badgeTitle}
                       </div>
                     </div>
                   </div>
 
-                  <p className="text-[11px] text-[#64748B] leading-relaxed">
+                  <p className="text-xs md:text-[11px] text-[#64748B] leading-relaxed">
                     {ev.unlocked ? ev.tier.description : `Điều kiện mở khóa: ${ev.tier.unlockConditionLabel}`}
                   </p>
 
@@ -349,7 +349,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                       type="button"
                       disabled={isEquipped}
                       onClick={() => void handleEquipFrame(ev.level)}
-                      className={`min-h-[40px] w-full rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-colors ${
+                      className={`min-h-[44px] w-full rounded-xl text-sm md:text-xs font-bold flex items-center justify-center gap-1.5 transition-colors ${
                         isEquipped
                           ? 'bg-[#2563EB] text-white cursor-default'
                           : 'bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#1D4ED8] cursor-pointer'
@@ -357,7 +357,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                     >
                       {isEquipped ? (
                         <>
-                          <Check className="w-3.5 h-3.5" />
+                          <Check className="w-4 h-4 md:w-3.5 md:h-3.5" />
                           <span>Đang trang bị</span>
                         </>
                       ) : (
@@ -372,7 +372,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                           style={{ width: `${ev.progressPct}%` }}
                         />
                       </div>
-                      <div className="text-[11px] font-bold text-slate-600 tabular-nums">
+                      <div className="text-xs md:text-[11px] font-bold text-slate-600 tabular-nums">
                         {ev.progressText}
                       </div>
                     </div>
@@ -384,36 +384,36 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         </div>
       )}
 
-      {/* Stats Summary */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      {/* Stats Summary: 2x2 Grid on mobile (< 768px), 4 columns on md+ */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 tabular-nums">
         <div className="p-4 lab-card">
           <div className="text-xs font-semibold text-[#64748B]">Cấp độ</div>
-          <div className="text-2xl font-black text-[#1E293B] mt-1">
+          <div className="text-xl sm:text-2xl font-black text-[#1E293B] mt-1">
             Cấp {currentUser.level || 1}
           </div>
         </div>
         <div className="p-4 lab-card">
           <div className="text-xs font-semibold text-[#64748B]">Tổng XP</div>
-          <div className="text-2xl font-black text-[#B45309] mt-1">
+          <div className="text-xl sm:text-2xl font-black text-[#B45309] mt-1">
             {currentUser.xp || 0}
           </div>
         </div>
         <div className="p-4 lab-card">
           <div className="text-xs font-semibold text-[#64748B]">Chuỗi ngày học</div>
-          <div className="text-2xl font-black text-[#D97706] mt-1">
+          <div className="text-xl sm:text-2xl font-black text-[#D97706] mt-1">
             {currentUser.streak || 0} ngày
           </div>
         </div>
         <div className="p-4 lab-card">
           <div className="text-xs font-semibold text-[#64748B]">Bài hoàn thành</div>
-          <div className="text-2xl font-black text-[#0D9488] mt-1">
+          <div className="text-xl sm:text-2xl font-black text-[#0D9488] mt-1">
             {currentUser.completedLessons?.length || 0}/25
           </div>
         </div>
       </div>
 
       {/* Change Password Form */}
-      <div className="p-6 md:p-8 lab-card space-y-4">
+      <div className="p-4 sm:p-6 md:p-8 lab-card space-y-4">
         <div className="flex items-center gap-2 border-b border-[#E2E8F0] pb-3">
           <Key className="w-4 h-4 text-[#2563EB]" />
           <h3 className="font-bold text-base text-[#1E293B]">Đổi Mật Khẩu Cá Nhân</h3>
@@ -421,7 +421,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
 
         {msg && (
           <div
-            className={`p-3.5 rounded-xl text-xs flex items-center gap-2 ${
+            className={`p-3.5 rounded-xl text-xs sm:text-sm flex items-center gap-2 ${
               msg.type === 'success'
                 ? 'bg-[#F0FDFA] border border-[#99F6E4] text-[#0F766E]'
                 : 'bg-rose-50 border border-rose-200 text-rose-800'
@@ -436,7 +436,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           </div>
         )}
 
-        <form onSubmit={handleUpdatePassword} className="space-y-4 max-w-md text-xs">
+        <form onSubmit={handleUpdatePassword} className="space-y-4 max-w-md text-xs sm:text-sm">
           <div>
             <label className="font-semibold text-[#1E293B] block mb-1">
               Mật khẩu mới (ít nhất 4 ký tự)
@@ -468,13 +468,13 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           <button
             type="submit"
             disabled={isUpdating}
-            className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-xs flex items-center gap-2 shadow-xs transition-all disabled:opacity-60 cursor-pointer"
+            className="w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-sm md:text-xs flex items-center justify-center gap-2 shadow-xs transition-all disabled:opacity-60 cursor-pointer"
           >
             {isUpdating ? (
               <span className="inline-block animate-spin w-4 h-4 border-2 border-white border-t-transparent rounded-full" />
             ) : (
               <>
-                <Key className="w-3.5 h-3.5" />
+                <Key className="w-4 h-4 md:w-3.5 md:h-3.5" />
                 <span>CẬP NHẬT MẬT KHẨU</span>
               </>
             )}

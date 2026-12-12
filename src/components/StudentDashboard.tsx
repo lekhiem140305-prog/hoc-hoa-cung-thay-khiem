@@ -59,7 +59,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
       {/* Digital Chemistry Lab Welcome Banner */}
       <section
         aria-label="Giới thiệu phòng thí nghiệm số"
-        className="rounded-[22px] bg-gradient-to-br from-white via-[#EFF6FF] to-[#F0FDFA] border border-[#E2E8F0] p-6 md:p-8 shadow-xs relative overflow-hidden"
+        className="rounded-[22px] bg-gradient-to-br from-white via-[#EFF6FF] to-[#F0FDFA] border border-[#E2E8F0] p-4 sm:p-6 md:p-8 shadow-xs relative overflow-hidden"
       >
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="max-w-xl space-y-3">
@@ -215,10 +215,10 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
             <button
               type="button"
               onClick={onNavigateToLessons}
-              className="min-h-[40px] px-2 text-xs sm:text-sm font-bold text-[#2563EB] hover:text-[#1D4ED8] inline-flex items-center gap-1 cursor-pointer"
+              className="min-h-[44px] px-2.5 text-sm font-bold text-[#2563EB] hover:text-[#1D4ED8] inline-flex items-center gap-1 cursor-pointer"
             >
               <span>Xem tất cả 25 bài</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
             </button>
           </div>
 
@@ -247,7 +247,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
                   id={`btn-start-lesson-${nextLesson.id}`}
                   type="button"
                   onClick={() => onSelectLesson(nextLesson.id)}
-                  className="w-full md:w-auto min-h-[44px] px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs transition-colors cursor-pointer"
+                  className="w-full md:w-auto min-h-[44px] px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-xs transition-colors cursor-pointer"
                 >
                   <span>{hasLearningHistory ? 'Tiếp tục học' : 'Bắt đầu học'}</span>
                   <ArrowRight className="w-4 h-4" />

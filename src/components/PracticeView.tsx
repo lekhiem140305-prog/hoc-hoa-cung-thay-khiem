@@ -180,10 +180,10 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             <button
               type="button"
               onClick={() => onSelectLesson(15)}
-              className="min-h-[44px] px-2 text-xs font-bold text-[#2563EB] hover:text-[#1D4ED8] flex items-center gap-1 cursor-pointer"
+              className="min-h-[44px] px-2 text-sm md:text-xs font-bold text-[#2563EB] hover:text-[#1D4ED8] flex items-center gap-1 cursor-pointer"
             >
               <span>Mở bài học Bài 15. Alkane</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-4 h-4 md:w-3.5 md:h-3.5" />
             </button>
           </div>
 
@@ -198,11 +198,11 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       {selectedChapter === 'chapter-1' && (
         <div className="space-y-5">
           {/* Filter Tabs */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+          <div className="flex items-center gap-2.5 overflow-x-auto pb-1 no-scrollbar">
             <button
               type="button"
               onClick={() => setActiveFilter('all')}
-              className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold shrink-0 transition-all cursor-pointer ${
+              className={`min-h-[44px] px-4 py-2 rounded-xl text-sm md:text-xs font-bold shrink-0 transition-all cursor-pointer ${
                 activeFilter === 'all'
                   ? 'bg-[#2563EB] text-white shadow-xs'
                   : 'bg-white text-[#64748B] border border-[#E2E8F0] hover:bg-[#F5F8FF]'
@@ -213,7 +213,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             <button
               type="button"
               onClick={() => setActiveFilter(1)}
-              className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold shrink-0 transition-all cursor-pointer ${
+              className={`min-h-[44px] px-4 py-2 rounded-xl text-sm md:text-xs font-bold shrink-0 transition-all cursor-pointer ${
                 activeFilter === 1
                   ? 'bg-[#2563EB] text-white shadow-xs'
                   : 'bg-white text-[#64748B] border border-[#E2E8F0] hover:bg-[#F5F8FF]'
@@ -224,7 +224,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             <button
               type="button"
               onClick={() => setActiveFilter(2)}
-              className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold shrink-0 transition-all cursor-pointer ${
+              className={`min-h-[44px] px-4 py-2 rounded-xl text-sm md:text-xs font-bold shrink-0 transition-all cursor-pointer ${
                 activeFilter === 2
                   ? 'bg-[#2563EB] text-white shadow-xs'
                   : 'bg-white text-[#64748B] border border-[#E2E8F0] hover:bg-[#F5F8FF]'
@@ -235,7 +235,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             <button
               type="button"
               onClick={() => setActiveFilter(3)}
-              className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold shrink-0 transition-all cursor-pointer ${
+              className={`min-h-[44px] px-4 py-2 rounded-xl text-sm md:text-xs font-bold shrink-0 transition-all cursor-pointer ${
                 activeFilter === 3
                   ? 'bg-[#2563EB] text-white shadow-xs'
                   : 'bg-white text-[#64748B] border border-[#E2E8F0] hover:bg-[#F5F8FF]'
@@ -267,10 +267,10 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onSelectLesson(item.lessonId)}
-                      className="min-h-[40px] px-2 text-xs font-bold text-[#2563EB] hover:text-[#1D4ED8] flex items-center gap-1 cursor-pointer"
+                      className="min-h-[44px] md:min-h-[40px] px-2 text-sm md:text-xs font-bold text-[#2563EB] hover:text-[#1D4ED8] flex items-center gap-1 cursor-pointer"
                     >
                       <span>Mở toàn bộ bài học</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      <ArrowRight className="w-4 h-4 md:w-3.5 md:h-3.5" />
                     </button>
                   </div>
 
@@ -279,15 +279,15 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                   </p>
 
                   <div>
-                    <div className="flex flex-wrap items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2.5">
                       <button
                         type="button"
                         onClick={() =>
                           setRevealed((prev) => ({ ...prev, [item.id]: !prev[item.id] }))
                         }
-                        className="min-h-[44px] px-4 py-2 rounded-xl bg-[#EFF6FF] hover:bg-[#DBEAFE] border border-[#BFDBFE] text-[#1D4ED8] text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
+                        className="min-h-[44px] px-4 py-2 rounded-xl bg-[#EFF6FF] hover:bg-[#DBEAFE] border border-[#BFDBFE] text-[#1D4ED8] text-sm md:text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
                       >
-                        <Eye className="w-3.5 h-3.5" />
+                        <Eye className="w-4 h-4 md:w-3.5 md:h-3.5" />
                         <span>
                           {isShown
                             ? 'Ẩn hướng dẫn giải'
@@ -307,9 +307,9 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                               defaultTitle: `Thắc mắc bài tập ${item.lessonTitle}`,
                             })
                           }
-                          className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F0FDFA] hover:bg-[#CCFBF1] border border-[#99F6E4] text-[#0F766E] text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                          className="min-h-[44px] px-4 py-2 rounded-xl bg-[#F0FDFA] hover:bg-[#CCFBF1] border border-[#99F6E4] text-[#0F766E] text-sm md:text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
                         >
-                          <MessageSquareHeart className="w-3.5 h-3.5 shrink-0" />
+                          <MessageSquareHeart className="w-4 h-4 md:w-3.5 md:h-3.5 shrink-0" />
                           <span>Gửi thắc mắc</span>
                         </button>
                       )}

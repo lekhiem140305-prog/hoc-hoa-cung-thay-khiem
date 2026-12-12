@@ -641,7 +641,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F5F8FF] text-[#1E293B] flex relative">
+    <div className="min-h-screen bg-[#F5F8FF] text-[#1E293B] flex relative overflow-x-clip">
       {/* Subtle 4% corner lattice watermark only on wide desktop margins */}
       <LabCornerWatermark />
 
@@ -726,7 +726,7 @@ export default function App() {
         )}
 
         {/* View Content */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
+        <main className="flex-1 p-3 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
           {/* HOME / DASHBOARD */}
           {activeTab === 'home' && (
             <StudentDashboard
@@ -873,21 +873,9 @@ export default function App() {
         />
       )}
 
-      {/* Companion Floating Widget — shown ONLY on home, lessons, plans, support (strictly hidden on practice & exam) */}
-      {['home', 'lessons', 'plans', 'support'].includes(activeTab) && (
-        <CompanionFloatingWidget
-          currentUser={currentUser}
-          activeTab={activeTab}
-          onOpenWardrobe={() => {
-            setProfileSubTab('companion');
-            setActiveTab('profile');
-            window.setTimeout(() => {
-              document
-                .getElementById('companion-section')
-                ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }, 80);
-          }}
-        />
+      {/* Companion Floating Widget — transparent compact companion across all pages except Dressing Room */}
+      {!(activeTab === 'profile' && profileSubTab === 'companion') && (
+        <CompanionFloatingWidget currentUser={currentUser} />
       )}
     </div>
   );

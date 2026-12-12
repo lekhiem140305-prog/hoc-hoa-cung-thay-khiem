@@ -92,13 +92,14 @@ function stripBorderWhiteAndCrop(
     if (y + 1 < sh) tryEnqueue(x, y + 1);
   }
 
-  // Clear background pixels & soften 1px adjacent white fringes
+  // Clear background pixels & soften adjacent anti-aliased white fringes cleanly
   for (let p = 0; p < total; p++) {
     if (visited[p]) {
       data[p * 4 + 3] = 0;
     }
   }
 
+  const fringeAlpha = new Uint8Array(total);
   for (let y = 1; y < sh - 1; y++) {
     for (let x = 1; x < sw - 1; x++) {
       const p = y * sw + x;
@@ -114,8 +115,32 @@ function stripBorderWhiteAndCrop(
       if (touchesBg) {
         const minC = Math.min(r, g, b);
         const maxC = Math.max(r, g, b);
-        if (minC >= 224 && maxC - minC <= 26) {
-          const fade = Math.max(0, Math.min(1, (250 - minC) / 30));
+        if (minC >= 214 && maxC - minC <= 30) {
+          const fade = Math.max(0, Math.min(1, (242 - minC) / 30));
+          data[idx + 3] = Math.round(a * fade);
+          if (data[idx + 3] < 48) {
+            fringeAlpha[p] = 1;
+          }
+        }
+      }
+    }
+  }
+
+  // Second micro-pass to clean 2nd-ring bright white compression halo next to transparent edges
+  for (let y = 1; y < sh - 1; y++) {
+    for (let x = 1; x < sw - 1; x++) {
+      const p = y * sw + x;
+      if (visited[p] || fringeAlpha[p]) continue;
+      const idx = p * 4;
+      const a = data[idx + 3];
+      if (a === 0) continue;
+      const nearCleared =
+        fringeAlpha[p - 1] || fringeAlpha[p + 1] || fringeAlpha[p - sw] || fringeAlpha[p + sw];
+      if (nearCleared) {
+        const minC = Math.min(data[idx], data[idx + 1], data[idx + 2]);
+        const maxC = Math.max(data[idx], data[idx + 1], data[idx + 2]);
+        if (minC >= 230 && maxC - minC <= 24) {
+          const fade = Math.max(0.15, Math.min(1, (248 - minC) / 24));
           data[idx + 3] = Math.round(a * fade);
         }
       }

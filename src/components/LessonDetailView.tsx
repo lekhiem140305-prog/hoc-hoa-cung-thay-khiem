@@ -218,13 +218,13 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
             id="btn-back-to-catalog"
             type="button"
             onClick={onBackToCatalog}
-            className="min-h-[44px] inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#F5F8FF] hover:bg-[#EFF6FF] border border-[#E2E8F0] text-[#1E293B] text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+            className="min-h-[44px] inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#F5F8FF] hover:bg-[#EFF6FF] border border-[#E2E8F0] text-[#1E293B] text-sm font-bold transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4 text-[#2563EB]" />
             <span>Quay lại danh mục</span>
           </button>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2.5">
             {onOpenSupportModal && currentUser.role !== 'admin' && (
               <button
                 id="btn-lesson-ask-support"
@@ -241,7 +241,7 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
                     defaultTitle: `Thắc mắc ${lessonLabel}`,
                   });
                 }}
-                className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F0FDFA] hover:bg-[#CCFBF1] border border-[#99F6E4] text-[#0F766E] text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
+                className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F0FDFA] hover:bg-[#CCFBF1] border border-[#99F6E4] text-[#0F766E] text-sm font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
               >
                 <MessageSquareHeart className="w-4 h-4 shrink-0" />
                 <span>Gửi thắc mắc</span>
@@ -357,7 +357,7 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
           role="tab"
           aria-selected={activeTab === 'theory'}
           onClick={() => handleTabSwitch('theory')}
-          className={`min-h-[46px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold text-center leading-snug transition-colors cursor-pointer ${
+          className={`min-h-[46px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl text-sm font-bold text-center leading-snug transition-colors cursor-pointer ${
             activeTab === 'theory'
               ? 'bg-[#2563EB] text-white shadow-xs'
               : 'bg-[#F8FAFC] text-[#1E293B] hover:bg-[#EFF6FF] hover:text-[#1D4ED8]'
@@ -373,7 +373,7 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
           role="tab"
           aria-selected={activeTab === 'experiments'}
           onClick={() => handleTabSwitch('experiments')}
-          className={`min-h-[46px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold text-center leading-snug transition-colors cursor-pointer ${
+          className={`min-h-[46px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl text-sm font-bold text-center leading-snug transition-colors cursor-pointer ${
             activeTab === 'experiments'
               ? 'bg-[#2563EB] text-white shadow-xs'
               : 'bg-[#F8FAFC] text-[#1E293B] hover:bg-[#F0FDFA] hover:text-[#0F766E]'
@@ -389,7 +389,7 @@ export const LessonDetailView: React.FC<LessonDetailViewProps> = ({
           role="tab"
           aria-selected={activeTab === 'quiz'}
           onClick={() => handleTabSwitch('quiz')}
-          className={`min-h-[46px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold text-center leading-snug transition-colors cursor-pointer ${
+          className={`min-h-[46px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl text-sm font-bold text-center leading-snug transition-colors cursor-pointer ${
             activeTab === 'quiz'
               ? 'bg-[#2563EB] text-white shadow-xs'
               : 'bg-[#F8FAFC] text-[#1E293B] hover:bg-[#EFF6FF] hover:text-[#1D4ED8]'

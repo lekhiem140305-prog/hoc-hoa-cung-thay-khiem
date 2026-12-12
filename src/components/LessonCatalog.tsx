@@ -238,7 +238,7 @@ export const LessonCatalog: React.FC<LessonCatalogProps> = ({
                               id={`btn-catalog-learn-${lesson.id}`}
                               type="button"
                               onClick={() => onSelectLesson(lesson.id)}
-                              className={`w-full min-h-[44px] py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer ${
+                              className={`w-full min-h-[44px] py-2.5 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer ${
                                 status === 'completed'
                                   ? 'bg-[#0D9488] hover:bg-[#0F766E] text-white'
                                   : status === 'current'

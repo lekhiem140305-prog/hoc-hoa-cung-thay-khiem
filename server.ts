@@ -61,9 +61,13 @@ import {
   normalizeUserAvatarData,
 } from './src/utils/avatarSystem';
 import {
+  ALL_COMPANION_BACKGROUND_IDS,
   ALL_WARDROBE_ITEM_IDS,
+  COMPANION_BACKGROUND_MAP,
   COMPANION_ITEM_MAP,
   COMPANION_WARDROBE_VERSION,
+  DEFAULT_COMPANION_BACKGROUND_ID,
+  STARTER_FREE_BACKGROUND_IDS,
   STARTER_FREE_ITEM_IDS,
   normalizeUserCompanionData,
 } from './src/utils/companionSystem';
@@ -984,10 +988,12 @@ app.put('/api/users/:id', (req, res) => {
     }
 
     let nextUnlockedIds = existingComp.unlockedItemIds;
+    let nextUnlockedBgIds = existingComp.unlockedBackgroundIds || [...STARTER_FREE_BACKGROUND_IDS];
     let nextSpentXp = existingComp.spentXp;
 
     if (target.role === 'admin') {
       nextUnlockedIds = [...ALL_WARDROBE_ITEM_IDS];
+      nextUnlockedBgIds = [...ALL_COMPANION_BACKGROUND_IDS];
       nextSpentXp = 0;
     } else {
       const existingUnlockedSet = new Set<string>([
@@ -1004,10 +1010,31 @@ app.put('/api/users/:id', (req, res) => {
           )
         )
       );
-      const addedCost = newlyUnlockedIds.reduce(
+
+      const existingBgSet = new Set<string>([
+        ...STARTER_FREE_BACKGROUND_IDS,
+        ...(existingComp.unlockedBackgroundIds || []),
+      ]);
+      const requestedBgUnlocked = Array.isArray(rawComp.unlockedBackgroundIds)
+        ? rawComp.unlockedBackgroundIds
+        : [];
+      const newlyUnlockedBgIds = Array.from(
+        new Set(
+          requestedBgUnlocked.filter(
+            (bgId) => Boolean(COMPANION_BACKGROUND_MAP[bgId]) && !existingBgSet.has(bgId)
+          )
+        )
+      );
+
+      const addedItemCost = newlyUnlockedIds.reduce(
         (sum, itemId) => sum + (COMPANION_ITEM_MAP[itemId]?.xpCost || 0),
         0
       );
+      const addedBgCost = newlyUnlockedBgIds.reduce(
+        (sum, bgId) => sum + (COMPANION_BACKGROUND_MAP[bgId]?.xpCost || 0),
+        0
+      );
+      const addedCost = addedItemCost + addedBgCost;
       const totalXp = Math.max(0, Number(target.xp || 0));
       const availableXp = Math.max(0, totalXp - existingComp.spentXp);
 
@@ -1019,7 +1046,15 @@ app.put('/api/users/:id', (req, res) => {
 
       nextSpentXp = existingComp.spentXp + addedCost;
       nextUnlockedIds = Array.from(new Set([...existingUnlockedSet, ...newlyUnlockedIds]));
+      nextUnlockedBgIds = Array.from(new Set([...existingBgSet, ...newlyUnlockedBgIds]));
     }
+
+    const nextBgCandidate = rawComp.backgroundId || existingComp.backgroundId || DEFAULT_COMPANION_BACKGROUND_ID;
+    const nextBackgroundId =
+      COMPANION_BACKGROUND_MAP[nextBgCandidate] &&
+      (target.role === 'admin' || nextUnlockedBgIds.includes(nextBgCandidate))
+        ? nextBgCandidate
+        : existingComp.backgroundId || DEFAULT_COMPANION_BACKGROUND_ID;
 
     target.companion = normalizeUserCompanionData({
       role: target.role,
@@ -1030,6 +1065,8 @@ app.put('/api/users/:id', (req, res) => {
         petLocked: nextPetLocked,
         selectedAt: nextSelectedAt,
         unlockedItemIds: nextUnlockedIds,
+        unlockedBackgroundIds: nextUnlockedBgIds,
+        backgroundId: nextBackgroundId,
         spentXp: nextSpentXp,
         equipped: rawComp.equipped || existingComp.equipped,
         transforms: rawComp.transforms || existingComp.transforms,

@@ -56,7 +56,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
             <button
               type="button"
               onClick={() => setActiveExam(null)}
-              className="min-h-[44px] px-2 text-xs font-bold text-[#64748B] hover:text-[#1E293B] underline cursor-pointer"
+              className="min-h-[44px] px-2 text-sm md:text-xs font-bold text-[#64748B] hover:text-[#1E293B] underline cursor-pointer"
             >
               ← Trở về danh sách đề kiểm tra
             </button>
@@ -105,10 +105,10 @@ export const ExamView: React.FC<ExamViewProps> = ({
             <button
               type="button"
               onClick={() => setActiveExam(1)}
-              className="w-full min-h-[44px] py-3 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
+              className="w-full min-h-[44px] py-3 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-sm md:text-xs flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
             >
               <span>VÀO LÀM BÀI KIỂM TRA BÀI 1</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-4 h-4 md:w-3.5 md:h-3.5" />
             </button>
           </div>
 
@@ -144,10 +144,10 @@ export const ExamView: React.FC<ExamViewProps> = ({
             <button
               type="button"
               onClick={() => setActiveExam(3)}
-              className="w-full min-h-[44px] py-3 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
+              className="w-full min-h-[44px] py-3 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white font-bold text-sm md:text-xs flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
             >
               <span>VÀO LÀM ĐỀ TỔNG HỢP CHƯƠNG 1</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-4 h-4 md:w-3.5 md:h-3.5" />
             </button>
           </div>
         </div>

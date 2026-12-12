@@ -59,7 +59,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   const teacherStatusMeta = isTeacher ? getTeacherStatusMeta(currentUser?.teacherStatus) : null;
 
   return (
-    <header className="sticky top-0 right-0 left-0 lg:left-72 bg-white/95 backdrop-blur-md border-b border-[#E2E8F0] z-30 h-16 flex items-center justify-between px-4 lg:px-8">
+    <header className="sticky top-0 right-0 left-0 lg:left-72 bg-white/95 backdrop-blur-md border-b border-[#E2E8F0] z-30 h-14 sm:h-16 flex items-center justify-between px-3 sm:px-4 lg:px-8">
       {/* Left: Mobile Menu Trigger & System Name */}
       <div className="flex items-center gap-3 min-w-0">
         <button
@@ -125,7 +125,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           </button>
 
           {showNotifications && (
-            <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-xl border border-[#E2E8F0] py-3 z-50 animate-in fade-in slide-in-from-top-2">
+            <div className="absolute right-0 mt-2 w-[min(calc(100vw-1.5rem),22rem)] sm:w-96 bg-white rounded-2xl shadow-xl border border-[#E2E8F0] py-3 z-50 animate-in fade-in slide-in-from-top-2">
               <div className="px-4 pb-2 border-b border-[#E2E8F0] flex items-center justify-between gap-2">
                 <div className="font-bold text-xs text-[#1E293B] uppercase tracking-wider">
                   Thông báo {unreadNotificationCount > 0 ? `(${unreadNotificationCount})` : ''}
@@ -135,7 +135,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                     <button
                       type="button"
                       onClick={() => onMarkAllNotificationsRead()}
-                      className="min-h-[32px] px-2 rounded-lg text-[11px] font-bold text-[#2563EB] hover:bg-[#EFF6FF] inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                      className="min-h-[36px] px-2.5 rounded-lg text-sm sm:text-[11px] font-bold text-[#2563EB] hover:bg-[#EFF6FF] inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
                     >
                       <CheckCheck className="w-3.5 h-3.5" />
                       <span>Đánh dấu đã đọc</span>

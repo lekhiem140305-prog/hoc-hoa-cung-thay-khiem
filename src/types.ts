@@ -27,6 +27,7 @@ export interface UserAvatarData {
 
 export type CompanionPetId = 'sparkle' | 'blazing' | 'crackling' | 'sizzle';
 export type CompanionCategory = 'outfit' | 'hat' | 'accessory';
+export type CompanionStudioTab = CompanionCategory | 'background';
 export type CompanionAccessoryPlacement = 'hand' | 'eyes' | 'cheek' | 'neck' | 'badge';
 export type CompanionDanceStyle = 'bounce' | 'sway' | 'wave' | 'spin' | 'hiphop';
 
@@ -42,6 +43,8 @@ export interface UserCompanionData {
   selectedAt?: string;
   wardrobeVersion?: number;
   unlockedItemIds: string[];
+  unlockedBackgroundIds?: string[];
+  backgroundId?: string;
   spentXp: number;
   equipped: {
     outfitId?: string | null;

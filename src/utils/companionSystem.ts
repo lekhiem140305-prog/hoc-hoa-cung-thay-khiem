@@ -370,6 +370,120 @@ export const COMPANION_ITEM_MAP: Record<string, CompanionWardrobeItem> = Object.
   COMPANION_WARDROBE_ITEMS.map((it) => [it.id, it])
 );
 
+export interface CompanionBackgroundSpec {
+  id: string;
+  order: number;
+  name: string;
+  imageUrl: string;
+  xpCost: number;
+  isStarterFree: boolean;
+  isDarkScene?: boolean;
+}
+
+export const COMPANION_BACKGROUNDS: CompanionBackgroundSpec[] = [
+  {
+    id: 'bg_treehouse',
+    order: 1,
+    name: 'Nhà cây giữa rừng xanh',
+    imageUrl: '/backgrounds/bg-01-nha-cay-rung-xanh.png',
+    xpCost: 0,
+    isStarterFree: true,
+  },
+  {
+    id: 'bg_space_candy',
+    order: 2,
+    name: 'Trạm vũ trụ kẹo ngọt',
+    imageUrl: '/backgrounds/bg-02-tram-vu-tru-keo-ngot.png',
+    xpCost: 50,
+    isStarterFree: false,
+    isDarkScene: true,
+  },
+  {
+    id: 'bg_sakura_garden',
+    order: 3,
+    name: 'Vườn anh đào mùa xuân',
+    imageUrl: '/backgrounds/bg-03-vuon-anh-dao-mua-xuan.png',
+    xpCost: 50,
+    isStarterFree: false,
+  },
+  {
+    id: 'bg_purple_sunset',
+    order: 4,
+    name: 'Hoàng hôn tím trên mây',
+    imageUrl: '/backgrounds/bg-04-hoang-hon-tim-tren-may.png',
+    xpCost: 50,
+    isStarterFree: false,
+  },
+  {
+    id: 'bg_magic_library',
+    order: 5,
+    name: 'Thư viện phép thuật',
+    imageUrl: '/backgrounds/bg-05-thu-vien-phep-thuat.png',
+    xpCost: 50,
+    isStarterFree: false,
+  },
+  {
+    id: 'bg_candy_kingdom',
+    order: 6,
+    name: 'Vương quốc kẹo ngọt',
+    imageUrl: '/backgrounds/bg-06-vuong-quoc-keo-ngot.png',
+    xpCost: 50,
+    isStarterFree: false,
+  },
+  {
+    id: 'bg_glowing_mushroom',
+    order: 7,
+    name: 'Rừng nấm phát sáng',
+    imageUrl: '/backgrounds/bg-07-rung-nam-phat-sang.png',
+    xpCost: 50,
+    isStarterFree: false,
+    isDarkScene: true,
+  },
+  {
+    id: 'bg_tropical_beach',
+    order: 8,
+    name: 'Bãi biển nhiệt đới',
+    imageUrl: '/backgrounds/bg-08-bai-bien-nhiet-doi.png',
+    xpCost: 50,
+    isStarterFree: false,
+  },
+  {
+    id: 'bg_chem_lab',
+    order: 9,
+    name: 'Phòng thí nghiệm Hóa học',
+    imageUrl: '/backgrounds/bg-09-phong-thi-nghiem-hoa-hoc.png',
+    xpCost: 0,
+    isStarterFree: true,
+  },
+  {
+    id: 'bg_daisy_meadow',
+    order: 10,
+    name: 'Đồng cúc ban mai',
+    imageUrl: '/backgrounds/bg-10-dong-cuc-ban-mai.png',
+    xpCost: 50,
+    isStarterFree: false,
+  },
+];
+
+export const DEFAULT_COMPANION_BACKGROUND_ID = 'bg_chem_lab';
+
+export const STARTER_FREE_BACKGROUND_IDS: string[] = COMPANION_BACKGROUNDS.filter(
+  (bg) => bg.isStarterFree
+).map((bg) => bg.id);
+
+export const ALL_COMPANION_BACKGROUND_IDS: string[] = COMPANION_BACKGROUNDS.map((bg) => bg.id);
+
+export const COMPANION_BACKGROUND_MAP: Record<string, CompanionBackgroundSpec> = Object.fromEntries(
+  COMPANION_BACKGROUNDS.map((bg) => [bg.id, bg])
+);
+
+export function getCompanionBackgroundSpec(backgroundId?: string | null): CompanionBackgroundSpec {
+  if (backgroundId && COMPANION_BACKGROUND_MAP[backgroundId]) {
+    return COMPANION_BACKGROUND_MAP[backgroundId];
+  }
+  return COMPANION_BACKGROUND_MAP[DEFAULT_COMPANION_BACKGROUND_ID] || COMPANION_BACKGROUNDS[8];
+}
+
 export const DEFAULT_LAYER_TRANSFORMS: {
   outfit: CompanionLayerTransform;
   hat: CompanionLayerTransform;
@@ -475,7 +589,7 @@ function sanitizeTransform(raw?: Partial<CompanionLayerTransform>): CompanionLay
   const ox = Number(raw?.offsetX);
   const oy = Number(raw?.offsetY);
   return {
-    scale: Number.isFinite(scale) ? Math.max(0.65, Math.min(1.45, Number(scale.toFixed(2)))) : 1,
+    scale: Number.isFinite(scale) ? Math.max(0.5, Math.min(1.45, Number(scale.toFixed(2)))) : 1,
     offsetX: Number.isFinite(ox) ? Math.max(-40, Math.min(40, Math.round(ox))) : 0,
     offsetY: Number.isFinite(oy) ? Math.max(-40, Math.min(40, Math.round(oy))) : 0,
   };
@@ -501,6 +615,15 @@ export function normalizeUserCompanionData(
     }
   }
 
+  const unlockedBgSet = new Set<string>(
+    isTeacher ? ALL_COMPANION_BACKGROUND_IDS : STARTER_FREE_BACKGROUND_IDS
+  );
+  if (!isTeacher && Array.isArray(raw?.unlockedBackgroundIds)) {
+    for (const bgId of raw.unlockedBackgroundIds) {
+      if (COMPANION_BACKGROUND_MAP[bgId]) unlockedBgSet.add(bgId);
+    }
+  }
+
   const eq = raw?.equipped || {};
   const canWear = (id?: string | null, expectedCat?: CompanionCategory) => {
     if (!id) return null;
@@ -510,6 +633,14 @@ export function normalizeUserCompanionData(
     if (!isTeacher && !unlockedSet.has(id)) return null;
     return id;
   };
+
+  const requestedBgId = raw?.backgroundId;
+  const activeBackgroundId =
+    requestedBgId &&
+    COMPANION_BACKGROUND_MAP[requestedBgId] &&
+    (isTeacher || unlockedBgSet.has(requestedBgId))
+      ? requestedBgId
+      : DEFAULT_COMPANION_BACKGROUND_ID;
 
   const danceRaw = raw?.danceStyle;
   const validDance: CompanionDanceStyle =
@@ -527,6 +658,8 @@ export function normalizeUserCompanionData(
     selectedAt: raw?.selectedAt,
     wardrobeVersion: COMPANION_WARDROBE_VERSION,
     unlockedItemIds: Array.from(unlockedSet),
+    unlockedBackgroundIds: Array.from(unlockedBgSet),
+    backgroundId: activeBackgroundId,
     spentXp: isTeacher ? 0 : Math.max(0, Number(raw?.spentXp || 0)),
     equipped: {
       outfitId: canWear(eq.outfitId, 'outfit'),
@@ -582,6 +715,13 @@ export function loadUserCompanionLocal(userId: string): UserCompanionData | null
         unlockedItemIds: Array.isArray(parsed.unlockedItemIds)
           ? parsed.unlockedItemIds.filter((id) => Boolean(COMPANION_ITEM_MAP[id]))
           : [],
+        unlockedBackgroundIds: Array.isArray(parsed.unlockedBackgroundIds)
+          ? parsed.unlockedBackgroundIds.filter((bgId) => Boolean(COMPANION_BACKGROUND_MAP[bgId]))
+          : [...STARTER_FREE_BACKGROUND_IDS],
+        backgroundId:
+          parsed.backgroundId && COMPANION_BACKGROUND_MAP[parsed.backgroundId]
+            ? parsed.backgroundId
+            : DEFAULT_COMPANION_BACKGROUND_ID,
         equipped: {
           outfitId:
             parsed.equipped?.outfitId && COMPANION_ITEM_MAP[parsed.equipped.outfitId]?.category === 'outfit'
